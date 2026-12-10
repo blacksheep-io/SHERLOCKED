@@ -12,5 +12,6 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements-cpu-lock.txt
+      # torch==2.6.0+cpu in the lockfile is only published on the PyTorch CPU index
+      - run: pip install -r requirements-cpu-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
       - run: python -m unittest discover -s tests -v
